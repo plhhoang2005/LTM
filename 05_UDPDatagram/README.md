@@ -79,25 +79,23 @@ Cấu trúc mã nguồn dự án NetBeans (`05_UDPDatagram`):
 ## 5. Cài đặt chương trình
 
 - **`server.UDPServer`**:
-  - Lắng nghe trên cổng UDP mặc định `9876` (có thể truyền cổng khác qua tham số dòng lệnh).
-  - Tự động liệt kê các địa chỉ IPv4 LAN của máy để thuận tiện khi demo giữa 2 máy tính.
-  - Reset `receivePacket.setLength(buffer.length)` trước mỗi lần `receive()` để tránh lỗi cắt cụt gói tin.
-  - Ghi đồng thời log ra Console và tệp `results/server.log`.
+  - Ưu tiên IPv4 (`java.net.preferIPv4Stack=true`) và mở `DatagramSocket(9876)` lắng nghe trên `0.0.0.0:9876`.
+  - Hiển thị IP máy chủ và lệnh `netstat -ano -p udp | findstr :9876`.
+  - Nhận `"Ping"` → phản hồi chính xác `"Pong"`; với chuỗi tùy ý phản hồi `"Pong: <nội dung>"`.
 - **`client.UDPClient`**:
-  - Hỗ trợ 2 chế độ: **Chế độ 1 (Auto Ping–Pong)** gửi liên tiếp các gói `PING #1 .. #N`, đo RTT từng gói và xuất thống kê (Sent/Received/Loss/Min/Avg/Max RTT); **Chế độ 2 (Interactive)** cho phép nhập trực tiếp `PING` hoặc chuỗi bất kỳ từ bàn phím.
-  - Xử lý ngoại lệ `SocketTimeoutException` khi Server chưa chạy hoặc gói tin bị mất.
-  - Ghi đồng thời log ra Console và tệp `results/client.log`.
+  - Nhập IP Server (`127.0.0.1` khi chạy 1 máy hoặc IP LAN khi chạy 2 máy), đặt `setSoTimeout(3000)`.
+  - Đóng gói chuỗi gửi bằng `DatagramPacket`, đo thời gian khứ hồi RTT (ms) và xử lý `SocketTimeoutException`.
 
 ## 6. Hướng dẫn thực thi và demo
 
 ### Cách 1: Chạy trực tiếp trên Apache NetBeans IDE
 1. Mở project `05_UDPDatagram` trong NetBeans (**File → Open Project...**).
 2. Chuột phải vào `src/server/UDPServer.java` → chọn **Run File** (`Shift + F6`).
-3. Mở Command Prompt / PowerShell để kiểm tra cổng UDP đang mở bằng lệnh `netstat`:
+3. Mở Command Prompt / PowerShell kiểm tra cổng UDP bằng lệnh `netstat`:
    ```powershell
    netstat -ano -p udp | findstr :9876
    ```
-4. Chuột phải vào `src/client/UDPClient.java` → chọn **Run File** (`Shift + F6`), nhập IP Server (`127.0.0.1` nếu chạy trên 1 máy, hoặc IP LAN của máy Server nếu chạy trên 2 máy), chọn chế độ **1** (Auto Ping) hoặc **2** (Tương tác).
+4. Chuột phải vào `src/client/UDPClient.java` → chọn **Run File** (`Shift + F6`), nhấn Enter dùng `127.0.0.1` (hoặc nhập IP LAN máy Server), nhấn Enter để gửi `"Ping"` và xem phản hồi `"Pong"`.
 
 ### Cách 2: Chạy qua dòng lệnh (CLI)
 ```powershell
@@ -106,52 +104,46 @@ mkdir build\classes -Force
 javac --release 17 -encoding UTF-8 -d build\classes src\server\UDPServer.java src\client\UDPClient.java
 
 # Cửa sổ 1: Khởi động UDP Server (cổng 9876)
-java -cp build\classes server.UDPServer 9876
+java -cp build\classes server.UDPServer
 
 # Cửa sổ 2: Kiểm tra cổng UDP đang lắng nghe bằng netstat
 netstat -ano -p udp | findstr :9876
 
-# Cửa sổ 3: Chạy UDP Client (chế độ tự động 5 gói PING)
-java -cp build\classes client.UDPClient --host 127.0.0.1 --port 9876 --auto 5
+# Cửa sổ 3: Chạy UDP Client gửi "Ping"
+java -cp build\classes client.UDPClient 127.0.0.1 Ping
 ```
 
 ### Kịch bản kiểm thử giữa hai máy tính (LAN)
 1. **Máy A (Server)**:
-   - Chạy `UDPServer`, ghi nhận địa chỉ LAN hiển thị trên console (ví dụ `192.168.1.10`).
+   - Chạy `UDPServer`, ghi nhận địa chỉ IP hiển thị trên console.
    - Mở cổng UDP `9876` trên Windows Defender Firewall (PowerShell chạy với quyền Administrator):
      ```powershell
      New-NetFirewallRule -DisplayName "LTM UDP 9876" -Direction Inbound -Protocol UDP -LocalPort 9876 -Action Allow
      ```
    - Chạy `netstat -ano -p udp | findstr :9876` và chụp ảnh minh chứng.
 2. **Máy B (Client)** (cùng mạng Wi-Fi/LAN với Máy A):
-   - Chạy `UDPClient`, nhập IP của Máy A (`192.168.1.10`) và cổng `9876`.
-   - Thực hiện gửi `PING` và quan sát gói `PONG` phản hồi cùng thời gian RTT trên cả 2 máy.
+   - Chạy `UDPClient`, nhập IP LAN của Máy A rồi gửi `"Ping"` và quan sát phản hồi `"Pong"` kèm RTT trên cả 2 máy.
 
 ## 7. Kết quả thực nghiệm và nhận xét
 
 ### 7.1. Kết quả kiểm thử tự động (`results/test_results.txt`)
-Toàn bộ **6/6 kịch bản kiểm thử** đều đạt (`PASS`):
-
-| Mã TC | Kịch bản kiểm thử | Kết quả |
-|---|---|---|
-| TC01 | Gửi chuỗi `"Ping"` → nhận chính xác `"Pong"` | PASS (RTT = 22.958 ms ở gói đầu tiên) |
-| TC02 | Gửi chuỗi có đánh số `"Ping #1"` → nhận `"Pong #1 \| ServerTime=..."` | PASS (RTT = 1.403 ms) |
-| TC03 | Gửi thông điệp tùy chỉnh (`"Xin chao Lap trinh mang UDP!"`) | PASS (Echo chính xác 100%) |
-| TC04 | Gửi 5 gói `Ping #1..#5` liên tiếp | PASS (5/5 gói, tỷ lệ mất gói 0%) |
-| TC05 | Gửi tới cổng UDP không hoạt động (`19999`) với `soTimeout = 500 ms` | PASS (Bắt `SocketTimeoutException` sau 501.8 ms) |
-| TC06 | Gửi lệnh `SHUTDOWN` đóng Server an toàn | PASS (`PONG_SHUTDOWN_ACK`) |
+Toàn bộ **3/3 kịch bản kiểm thử** đều đạt (`PASS`):
+- `TC01`: Gửi `"Ping"` → nhận chính xác `"Pong"` (`PASS`).
+- `TC02`: Gửi `"Xin chao UDP"` → nhận `"Pong: Xin chao UDP"` (`PASS`).
+- `TC03`: Gửi tới cổng UDP không tồn tại (`19999`) → bắt đúng `SocketTimeoutException` (`PASS`).
 
 ### 7.2. Kết quả chạy thực tế Ping → Pong (`results/server.log` & `results/client.log`)
+```text
+# Phía Client:
+[GUI ] -> "Ping"
+[NHAN] <- "Pong" (RTT = 13.57 ms)
 
-| STT | Gói Client gửi | Phản hồi từ Server | Kích thước (bytes) | RTT (ms) |
-|---:|---|---|---:|---:|
-| 1 | `"Ping"` | `"Pong"` | 4 → 4 | 23.288 |
-| 2 | `"Ping #2"` | `"Pong #2 \| ServerTime=08:03:26.502"` | 7 → 33 | 1.769 |
-| 3 | `"Ping #3"` | `"Pong #3 \| ServerTime=08:03:26.806"` | 7 → 33 | 1.233 |
-| 4 | `"Ping #4"` | `"Pong #4 \| ServerTime=08:03:27.109"` | 7 → 33 | 2.032 |
-| 5 | `"Ping #5"` | `"Pong #5 \| ServerTime=08:03:27.414"` | 7 → 33 | 1.079 |
-
-- **Thống kê tổng hợp**: Đã gửi `5` gói | Đã nhận `5` gói | Mất gói `0 (0.0%)` | RTT: `Min = 1.079 ms`, `Avg = 5.880 ms`, `Max = 23.288 ms`.
+# Phía Server:
+=== UDP SERVER DANG LANG NGHE TAI CONG 9876 ===
+Dia chi IP may nay: 10.12.70.3
+[NHAN] Tu 127.0.0.1:60359 -> "Ping"
+[GUI ] Den 127.0.0.1:60359 -> "Pong"
+```
 
 ### 7.3. Minh chứng kiểm tra cổng UDP bằng `netstat` (`results/netstat_udp.txt`)
 ```text
@@ -163,7 +155,6 @@ PID cua UDPServer (java.exe): 18364
 ```
 
 ### 7.4. Nhận xét
-1. **Độ trễ rất thấp**: Sau gói đầu tiên (khởi tạo JIT/socket ~21.7 ms), các gói UDP kế tiếp chỉ mất **~0.96 – 1.71 ms** do không có chi phí bắt tay 3 bước như TCP.
-2. **Đặc tính phi kết nối qua `netstat`**: Cột `Foreign Address` hiển thị `*:*` và cột `State` bỏ trống (khác với trạng thái `LISTENING` của TCP), chứng minh trực quan UDP không duy trì trạng thái kết nối.
-3. **Bắt buộc cấu hình Timeout ở tầng ứng dụng**: Vì UDP không thông báo lỗi kết nối từ chối như TCP, việc thiết lập `socket.setSoTimeout(3000)` và bắt `SocketTimeoutException` là cần thiết để Client không bị treo vô hạn khi gói tin bị thất lạc hoặc Server tắt.
-4. **Hỗ trợ giao tiếp hai máy tính**: `UDPServer` tự động bind trên `0.0.0.0:9876` (IPv4) và hiển thị sẵn IP LAN (`10.12.70.3`), giúp demo hai máy qua mạng LAN/Wi-Fi nhanh chóng sau khi mở cổng UDP 9876 trên Firewall.
+1. **Độ trễ thấp**: Gói `"Ping"` → `"Pong"` hoàn tất trong `13.57 ms` ngay ở lần gọi đầu tiên do không có bước bắt tay 3 bước như TCP.
+2. **Đặc tính phi kết nối qua `netstat`**: Cột `Foreign Address` là `*:*` và cột `State` trống, chứng minh trực quan UDP không duy trì trạng thái kết nối.
+3. **Bắt buộc có Timeout**: Thiết lập `setSoTimeout(3000)` giúp Client không bị treo vô hạn khi gói tin UDP bị thất lạc hoặc Server tắt.
