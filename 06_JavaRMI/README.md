@@ -44,6 +44,40 @@ Sơ đồ kiến trúc tổng quát của Java RMI:
    - **Trong Java RMI cổ điển (JDK 1.1)**: Skeleton (`*_Skel.class` sinh bởi `rmic`) nằm phía Server, nhận yêu cầu từ Stub, giải gói tham số (unmarshalling), gọi phương thức thật trên đối tượng cài đặt (`RemoteServiceImpl`), đóng gói kết quả và gửi ngược về Stub.
    - **Trong Java RMI hiện đại (từ Java 2 / JDK 1.2 đến Java 17+)**: Lớp Skeleton tĩnh đã được **loại bỏ** (công cụ `rmic` cũng bị gỡ bỏ từ JDK 15). Thay vào đó, **RMI Runtime của JVM** (cụ thể là `UnicastServerRef` dùng Java Reflection) trực tiếp đảm nhiệm toàn bộ vai trò giải gói và điều phối lời gọi tới `RemoteServiceImpl`. Vì vậy chương trình demo hiện đại **không cần tự tạo lớp Skeleton giả**.
 
+### Mô hình 4 tầng kiến trúc Java RMI (Java RMI Layers)
+Theo giáo trình (Bài 10), kiến trúc RMI gồm 4 tầng tương ứng ở hai phía JVM:
+
+```text
+  [Client JVM]                                        [Server JVM]
+  +------------------------+                          +------------------------+
+  | 1. Client Object       |                          | 1. Remote Object (Impl)|
+  +------------------------+                          +------------------------+
+  | 2. Stub (Client Proxy) |                          | 2. Skeleton / Runtime  |
+  +------------------------+                          +------------------------+
+  | 3. Remote Reference    |                          | 3. Remote Reference    |
+  |    Layer (UnicastRef)  |                          |    Layer (ServerRef)   |
+  +------------------------+                          +------------------------+
+  | 4. Transport Layer     | <====== TCP / JRMP ====> | 4. Transport Layer     |
+  +------------------------+                          +------------------------+
+```
+
+### Hệ thống phân cấp lớp trong mô hình đối tượng phân tán Java RMI
+```text
+  java.rmi.Remote (Interface)          java.io.IOException
+         ^                                     ^
+         | (extends)                           | (extends)
+  remote.RemoteService                 java.rmi.RemoteException
+         ^
+         | (implements)
+  server.RemoteServiceImpl --- (extends) ---> UnicastRemoteObject
+                                                     |
+                                                     v (extends)
+                                               RemoteServer
+                                                     |
+                                                     v (extends)
+                                               RemoteObject
+```
+
 ## 3. Các lớp và phương thức liên quan
 
 - **`java.rmi.Remote`**: Giao diện đánh dấu (marker interface) cho mọi đối tượng có thể gọi từ xa.

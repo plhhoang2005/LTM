@@ -15,6 +15,11 @@ So sánh nhanh UDP và TCP:
 | Tốc độ & độ trễ | Rất nhanh, độ trễ thấp | Chậm hơn do kiểm soát luồng/tắc nghẽn |
 | Ứng dụng tiêu biểu | DNS, VoIP, Video Streaming, Game Online, Ping–Pong | HTTP/HTTPS, FTP, SSH, Email |
 
+### Mở rộng theo giáo trình (Bài 09): Unicast, Broadcast và UDP Multicast
+- **Unicast** *(mô hình sử dụng trong bài demo Ping–Pong)*: Gửi gói tin từ 1 điểm đến đúng 1 điểm đích xác định qua `DatagramSocket`.
+- **Broadcast**: Gửi gói tin đến tất cả các máy trong cùng mạng cục bộ/subnet (ví dụ `255.255.255.255`), bị giới hạn bởi router.
+- **Multicast**: Gửi gói tin đến một **nhóm** máy đã đăng ký lắng nghe thông qua địa chỉ IPv4 **Lớp D** (`224.0.0.0` – `239.255.255.255`, giao thức IGMP — RFC 1112). Trong Java, lớp **`java.net.MulticastSocket`** (kế thừa từ `DatagramSocket`) bổ sung các phương thức `joinGroup()`, `leaveGroup()`, `setTimeToLive(int ttl)` để truyền thông nhóm hiệu quả (hội nghị truyền hình, streaming, nhóm game).
+
 ## 2. Nguyên lý hoạt động
 
 Trong mô hình UDP Ping–Pong:
