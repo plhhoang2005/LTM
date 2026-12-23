@@ -1,0 +1,12 @@
+=== KET QUA KIEM THU TU DONG - MODULE 01 (BYTE & CHARACTER STREAM) ===
+Thoi gian: 2026-12-23 09:07:49
+-----------------------------------------------------------------------
+[PASS] TC01: Byte Stream copy byte-by-byte (16 KB)    | Bytes=16384, Time=59.423 ms, SHA256=9d11628e78d9...
+[PASS] TC02: Byte Stream copy byte[4096] (16 KB)      | Bytes=16384, Time=0.468 ms, SHA256=9d11628e78d9...
+[PASS] TC03: Character Stream UTF-8 tieng Viet        | Chars=69, Bytes=99
+[PASS] TC04: Chuyen ma UTF-8 -> UTF-16BE -> UTF-8     | UTF-8=99 B, UTF-16BE=138 B, Restored=99 B
+[PASS] TC05: Minh hoa mojibake (Byte doc UTF-8)       | RawLen=99 != CharLen=69
+[PASS] TC06: Minh hoa hong file nhi phan (Char UTF-8) | Orig=16384 B (9d11628e...) != Wrong=32760 B (ce4f6f6e...)
+[PASS] TC07: DataOutput/InputStream kieu nguyen thuy  | Loaded=PrimitiveRecord{studentId=22110099, gpa=3.95, active=true, fullName='Trần Thị Ngọc Ánh'}
+-----------------------------------------------------------------------
+TONG KET: 7 PASS / 0 FAIL (Tong: 7 test cases)

@@ -1,0 +1,42 @@
+=========================================================================================
+  MODULE 02: KY THUAT LUONG DEM (BUFFERED STREAM) - BAO CAO BENCHMARK
+  Thoi gian: 2026-12-23 09:07:51
+=========================================================================================
+
+=== [1] BENCHMARK BYTE STREAM (TEP NHI PHAN 512 KB) ===
+Phuong phap                              |  Time (ms) | Toc do (MB/s) |  Speedup | Kiem chung
+-----------------------------------------------------------------------------------------
+Unbuffered (byte-by-byte)                |   1448.009 |         0.35 |    1.00x | OK
+Buffered 8 KB (byte-by-byte)             |     20.439 |        24.46 |   70.85x | OK
+Buffered 8 KB + byte[8192]               |      1.299 |       384.97 | 1114.88x | OK
+
+=== [2] KHAO SAT KICH THUOC BUFFER (TEP NHI PHAN 5 MB) ===
+Cau hinh Buffer (byte-by-byte)           |  Time (ms) | Toc do (MB/s) |  So 1 KB | Kiem chung
+-----------------------------------------------------------------------------------------
+Buffered 1 KB (byte-by-byte)             |    181.965 |        27.48 |    1.00x | OK
+Buffered 4 KB (byte-by-byte)             |    103.774 |        48.18 |    1.75x | OK
+Buffered 8 KB (byte-by-byte)             |     99.237 |        50.38 |    1.83x | OK
+Buffered 64 KB (byte-by-byte)            |     95.004 |        52.63 |    1.92x | OK
+
+=== [3] BENCHMARK CHARACTER STREAM (10.000 DONG LOG TIENG VIET UTF-8) ===
+Kich thuoc tep log: 1126894 bytes (10.000 dong UTF-8)
+Phuong phap                              |  Time (ms) | Toc do (MB/s) |  Speedup | Kiem chung
+-----------------------------------------------------------------------------------------
+Unbuffered Reader/Writer (char-by-char)  |    113.044 |         9.51 |    1.00x | OK
+BufferedReader/Writer 8 KB (readLine)    |     21.708 |        49.51 |    5.21x | OK
+
+=== [4] DEMO LOC LOG, flush() VA mark()/reset() ===
+Loc tu khoa 'ERROR': 1000 / 10000 dong khop | Thoi gian: 23.812 ms
+3 dong ERROR dau tien:
+  > [Line 00010] 2026-12-23 09:00:10 [ERROR] Mất kết nối tới máy chủ cơ sở dữ liệu khi xử lý gói tin #10
+  > [Line 00020] 2026-12-23 09:00:20 [ERROR] Mất kết nối tới máy chủ cơ sở dữ liệu khi xử lý gói tin #20
+  > [Line 00030] 2026-12-23 09:00:30 [ERROR] Mất kết nối tới máy chủ cơ sở dữ liệu khi xử lý gói tin #30
+Demo flush(): Truoc flush=0 bytes (nam trong RAM) | Sau flush=56 bytes | Ky vong=56 bytes
+Demo mark()/reset() (12 bytes dau):
+  markSupported() = true
+  Lan doc 1 (hex) = 44 75 20 6C 69 65 75 20 64 75 6F 63
+  Lan doc 2 (hex) = 44 75 20 6C 69 65 75 20 64 75 6F 63
+  Khop nhau       = true
+
+Da xuat bao cao benchmark tai: D:\ltm\LTM\02_BufferedStream\results\benchmark_report.txt
+Da xuat log day du tai       : D:\ltm\LTM\02_BufferedStream\results\demo_output.log

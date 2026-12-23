@@ -30,6 +30,8 @@ LTM/
 
 | Module | Thư mục | File chạy chính | Tài liệu chi tiết |
 |---|---|---|---|
+| Module 01 — Byte & Character Stream | `01_ByteCharacterStream/` | `app.ByteCharacterStreamApp` | [01_ByteCharacterStream/README.md](01_ByteCharacterStream/README.md) |
+| Module 02 — Buffered Stream | `02_BufferedStream/` | `app.BufferedStreamApp` | [02_BufferedStream/README.md](02_BufferedStream/README.md) |
 | Module 05 — UDP & Datagram | `05_UDPDatagram/` | `server.UDPServer`, `client.UDPClient` | [05_UDPDatagram/README.md](05_UDPDatagram/README.md) |
 | Module 06 — Java RMI | `06_JavaRMI/` | `rmiregistry`, `server.RMIServer`, `client.RMIClient` | [06_JavaRMI/README.md](06_JavaRMI/README.md) |
 
@@ -37,5 +39,5 @@ LTM/
 
 1. Mở **Apache NetBeans IDE**.
 2. Chọn **File → Open Project...** (`Ctrl + Shift + O`).
-3. Điều hướng tới thư mục `LTM/`, chọn các project cần mở (ví dụ `05_UDPDatagram`, `06_JavaRMI`) rồi nhấn **Open Project**.
-4. Nhấn chuột phải vào từng file main (`UDPServer.java`, `UDPClient.java`, `RMIServer.java`, `RMIClient.java`) chọn **Run File** (`Shift + F6`) theo hướng dẫn trong `README.md` của từng module.
+3. Điều hướng tới thư mục `LTM/`, chọn các project cần mở (ví dụ `01_ByteCharacterStream`, `02_BufferedStream`, `05_UDPDatagram`, `06_JavaRMI`) rồi nhấn **Open Project**.
+4. Nhấn chuột phải vào từng file main (`ByteCharacterStreamApp.java`, `BufferedStreamApp.java`, `UDPServer.java`, `UDPClient.java`, `RMIServer.java`, `RMIClient.java`) chọn **Run File** (`Shift + F6`) theo hướng dẫn trong `README.md` của từng module.
