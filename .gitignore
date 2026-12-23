@@ -1,0 +1,22 @@
+# NetBeans / Apache Ant build outputs
+**/build/
+**/dist/
+**/nbproject/private/
+
+# Java compiled files & archives
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project

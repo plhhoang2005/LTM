@@ -1,0 +1,7 @@
+﻿=== KET QUA KIEM TRA CONG UDP BANG NETSTAT ===
+Lenh: netstat -ano -p udp | findstr :9876
+Thoi gian: 2026-12-23 08:02:22
+PID cua UDPServer (java.exe): 18364
+--------------------------------------------------
+  Proto  Local Address          Foreign Address        State           PID
+  UDP    0.0.0.0:9876           *:*                                    18364

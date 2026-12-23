@@ -1,0 +1,11 @@
+=== KET QUA KIEM THU TU DONG - MODULE 06 (JAVA RMI) ===
+Thoi gian: 2026-12-23 08:00:54
+-----------------------------------------------------------------------
+[PASS] TC01: Lookup tra ve Dynamic Stub Proxy       | Class=jdk.proxy1.$Proxy0
+[PASS] TC02: Goi tu xa sayHello()                   | Result="Xin chao NhomLTM! Phan hoi tu RMI Server (Thiendeptrai/10.12.70.3) luc 2026-12-23 08:00:54.890 [Luot goi #1]"
+[PASS] TC03: Goi tu xa calculate(+, -, *, /)        | +=20.0, -=11.0, *=42.0, /=5.0
+[PASS] TC04: Truyen ngoai le chia cho 0 qua RMI     | Caught IllegalArgumentException: Khong the chia cho 0 (b = 0).
+[PASS] TC05: Goi tu xa reverseAndStats()            | Result=Dao nguoc: "IMR avaJ" | So ky tu: 8 | So tu: 2
+[PASS] TC06: Goi tu xa getServerInfo() & dem luot   | Result=Host=Thiendeptrai/10.12.70.3 | Java=25 | OS=Windows 11 | Uptime=0s | Tong luot goi RMI=8
+-----------------------------------------------------------------------
+TONG KET: 6 PASS / 0 FAIL (Tong: 6 test cases)

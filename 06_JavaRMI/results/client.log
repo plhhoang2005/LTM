@@ -1,0 +1,27 @@
+[2026-12-23 08:00:58.519] ======================================================================
+[2026-12-23 08:00:58.533]   JAVA RMI CLIENT - MODULE 06 (KIEN TRUC JAVA RMI)
+[2026-12-23 08:00:58.533] ======================================================================
+[2026-12-23 08:00:58.541] [STEP 1] Ket noi toi RMI Registry tai 127.0.0.1:1099...
+[2026-12-23 08:00:58.785] [REGISTRY] Cac dich vu dang dang ky: [LTMRemoteService]
+[2026-12-23 08:00:58.786] [STEP 2] Tra cuu (lookup) dich vu "LTMRemoteService"...
+[2026-12-23 08:00:58.913] [STUB]   Da nhan Stub tu Registry (104.761 ms):
+[2026-12-23 08:00:58.913]          - Runtime Class   : jdk.proxy1.$Proxy0
+[2026-12-23 08:00:58.914]          - Is Dynamic Proxy: true
+[2026-12-23 08:00:58.927]          - Stub Detail     : Proxy[RemoteService,RemoteObjectInvocationHandler[UnicastRef [liveRef: [endpoint:[127.0.0.1:59220](remote),objID:[-7c8f9fb7:1a2a06a657a:-7fff, 1487736884135310874]]]]]
+[2026-12-23 08:00:58.927] [FLOW]   Thu tu xu ly RMI: [1. Stub (Client Proxy)] -> [2. Skeleton / RMI Runtime (UnicastServerRef)] -> [3. Server (RemoteServiceImpl)]
+[2026-12-23 08:00:58.928] ----------------------------------------------------------------------
+[2026-12-23 08:00:58.928] [CALL 1] [1. STUB] Dong goi & gui loi goi: service.sayHello("NhomLTM_DeLe") -> [2. SKELETON/RMI Runtime] -> [3. SERVER]
+[2026-12-23 08:00:58.981] [RESP 1] [STUB <- SERVER] (53.000 ms) -> Xin chao NhomLTM_DeLe! Phan hoi tu RMI Server (Thiendeptrai/10.12.70.3) luc 2026-12-23 08:00:58.957 [Luot goi #1]
+[2026-12-23 08:00:58.982] [CALL 2] [1. STUB] Dong goi & gui loi goi: service.calculate(25.5, 14.5, "+") -> [2. SKELETON/RMI Runtime] -> [3. SERVER]
+[2026-12-23 08:00:59.008] [RESP 2] [STUB <- SERVER] (25.409 ms) -> 25.5 + 14.5 = 40.00
+[2026-12-23 08:00:59.009] [CALL 3] [1. STUB] Dong goi & gui loi goi: service.calculate(12.0, 8.0, "*") -> [2. SKELETON/RMI Runtime] -> [3. SERVER]
+[2026-12-23 08:00:59.011] [RESP 3] [STUB <- SERVER] (1.971 ms) -> 12.0 * 8.0 = 96.00
+[2026-12-23 08:00:59.012] [CALL 4] [1. STUB] Dong goi & gui loi goi: service.reverseAndStats("Lap trinh mang Java RMI") -> [2. SKELETON/RMI Runtime] -> [3. SERVER]
+[2026-12-23 08:00:59.017] [RESP 4] [STUB <- SERVER] (3.985 ms) -> Dao nguoc: "IMR avaJ gnam hnirt paL" | So ky tu: 23 | So tu: 5
+[2026-12-23 08:00:59.017] [CALL 5] [1. STUB] Dong goi & gui loi goi: service.calculate(10.0, 0.0, "/") (kiem tra truyen ngoai le)
+[2026-12-23 08:00:59.043] [RESP 5] [STUB <- SERVER] (24.881 ms) -> Nhan ngoai le tu Server: IllegalArgumentException: Khong the chia cho 0 (b = 0).
+[2026-12-23 08:00:59.044] [CALL 6] [1. STUB] Dong goi & gui loi goi: service.getServerInfo() -> [2. SKELETON/RMI Runtime] -> [3. SERVER]
+[2026-12-23 08:00:59.048] [RESP 6] [STUB <- SERVER] (3.554 ms) -> Host=Thiendeptrai/10.12.70.3 | Java=25 | OS=Windows 11 | Uptime=1s | Tong luot goi RMI=6
+[2026-12-23 08:00:59.048] ----------------------------------------------------------------------
+[2026-12-23 08:00:59.048] [DONE]   Hoan tat 6 loi goi phuong thuc tu xa qua Java RMI.
+[2026-12-23 08:00:59.048] ======================================================================

@@ -1,0 +1,9 @@
+﻿=== NHAT KY KHOI DONG RMI REGISTRY (rmiregistry 1099) ===
+Thoi gian: 2026-12-23 08:02:24
+Thu muc chay (classpath): build\classes
+Cong TCP: 1099
+PID cua rmiregistry.exe: 15512
+Trang thai kiem tra bang netstat -ano -p tcp | findstr :1099:
+--------------------------------------------------
+  Proto  Local Address          Foreign Address        State           PID
+  TCP    0.0.0.0:1099           0.0.0.0:0              LISTENING       15512

@@ -1,0 +1,41 @@
+# Đồ Án Cuối Kỳ — Lập Trình Mạng (LTM)
+
+Dự án tổng hợp gồm **6 project Java Application độc lập** xây dựng trên **Apache NetBeans IDE (Java with Ant)**, tương ứng với 6 nội dung trọng tâm của môn Lập trình mạng.
+
+## Cấu trúc thư mục dự án
+
+```text
+LTM/
+├── 01_ByteCharacterStream/      # Module 01: Byte Stream & Character Stream
+├── 02_BufferedStream/           # Module 02: Kỹ thuật luồng đệm (Buffered Stream)
+├── 03_MultithreadedServer/      # Module 03: Multithreaded TCP Server
+├── 04_ClientServerSocket/       # Module 04: Client/Server & TCP Socket
+├── 05_UDPDatagram/              # Module 05: UDP & Datagram (Ping–Pong + netstat)
+├── 06_JavaRMI/                  # Module 06: Kiến trúc Java RMI (Registry, Server, Client)
+├── .gitignore
+└── README.md
+```
+
+## Môi trường phát triển
+
+| Thành phần | Lựa chọn |
+|---|---|
+| IDE | Apache NetBeans (Java with Ant) |
+| JDK | Java 17 LTS (tương thích Java 17+) |
+| Build Tool | Apache Ant |
+| Giao diện demo | Console |
+| Quản lý mã nguồn | Git / GitHub |
+
+## Các module hiện đã triển khai
+
+| Module | Thư mục | File chạy chính | Tài liệu chi tiết |
+|---|---|---|---|
+| Module 05 — UDP & Datagram | `05_UDPDatagram/` | `server.UDPServer`, `client.UDPClient` | [05_UDPDatagram/README.md](05_UDPDatagram/README.md) |
+| Module 06 — Java RMI | `06_JavaRMI/` | `rmiregistry`, `server.RMIServer`, `client.RMIClient` | [06_JavaRMI/README.md](06_JavaRMI/README.md) |
+
+## Cách mở bằng Apache NetBeans IDE
+
+1. Mở **Apache NetBeans IDE**.
+2. Chọn **File → Open Project...** (`Ctrl + Shift + O`).
+3. Điều hướng tới thư mục `LTM/`, chọn các project cần mở (ví dụ `05_UDPDatagram`, `06_JavaRMI`) rồi nhấn **Open Project**.
+4. Nhấn chuột phải vào từng file main (`UDPServer.java`, `UDPClient.java`, `RMIServer.java`, `RMIClient.java`) chọn **Run File** (`Shift + F6`) theo hướng dẫn trong `README.md` của từng module.

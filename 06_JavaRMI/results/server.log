@@ -1,0 +1,33 @@
+[2026-12-23 08:00:57.020] ======================================================================
+[2026-12-23 08:00:57.033]   JAVA RMI SERVER - MODULE 06 (KIEN TRUC JAVA RMI)
+[2026-12-23 08:00:57.033] ======================================================================
+[2026-12-23 08:00:57.038] java.rmi.server.hostname : 127.0.0.1
+[2026-12-23 08:00:57.040] Cong RMI Registry        : 1099
+[2026-12-23 08:00:57.040] Ten dich vu (bind name)  : LTMRemoteService
+[2026-12-23 08:00:57.067] Dia chi LAN (tham khao)  : 10.12.70.3 (Intel(R) Wi-Fi 6 AX201 160MHz)
+[2026-12-23 08:00:57.067] ----------------------------------------------------------------------
+[2026-12-23 08:00:57.067] [STEP 1] Khoi tao va export RemoteServiceImpl (UnicastRemoteObject)...
+[2026-12-23 08:00:57.285] [STUB]   Stub da duoc sinh dong boi RMI Runtime:
+[2026-12-23 08:00:57.285]          - Class : jdk.proxy1.$Proxy0
+[2026-12-23 08:00:57.312]          - Ref   : Proxy[RemoteService,RemoteObjectInvocationHandler[UnicastRef [liveRef: [endpoint:[127.0.0.1:59220](local),objID:[-7c8f9fb7:1a2a06a657a:-7fff, 1487736884135310874]]]]]
+[2026-12-23 08:00:57.312] [NOTE]   Trong Java RMI hien dai (Java 17+), Skeleton tinh da bi loai bo;
+[2026-12-23 08:00:57.313]          RMI Runtime (UnicastServerRef) truc tiep giai goi va dieu phoi yeu cau.
+[2026-12-23 08:00:57.314] [STEP 2] Ket noi den RMI Registry tai cong 1099...
+[2026-12-23 08:00:57.371] [REGISTRY] Da ket noi thanh cong den tien trinh rmiregistry doc lap tai 127.0.0.1:1099
+[2026-12-23 08:00:57.372] [STEP 3] Dang ky dich vu "LTMRemoteService" vao RMI Registry...
+[2026-12-23 08:00:57.542] [BOUND]  URL dich vu: rmi://127.0.0.1:1099/LTMRemoteService
+[2026-12-23 08:00:57.546] [LIST]   Danh sach dich vu hien co tren Registry: [LTMRemoteService]
+[2026-12-23 08:00:57.547] ----------------------------------------------------------------------
+[2026-12-23 08:00:57.547] [READY]  RMI Server san sang tiep nhan loi goi phuong thuc tu xa tu Client!
+[2026-12-23 08:00:58.979] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:58.979] [3. SERVER - RemoteServiceImpl #1] Thuc thi sayHello("NhomLTM_DeLe") | Exec=39.632 ms | Result=Xin chao NhomLTM_DeLe! Phan hoi tu RMI Server (Thiendeptrai/10.12.70.3) luc 2026-12-23 08:00:58.957 [Luot goi #1] -> Tra ket qua ve Stub
+[2026-12-23 08:00:59.007] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:59.007] [3. SERVER - RemoteServiceImpl #2] Thuc thi calculate(25.5000, 14.5000, "+") | Exec=0.225 ms | Result=40.0 -> Tra ket qua ve Stub
+[2026-12-23 08:00:59.010] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:59.010] [3. SERVER - RemoteServiceImpl #3] Thuc thi calculate(12.0000, 8.0000, "*") | Exec=0.178 ms | Result=96.0 -> Tra ket qua ve Stub
+[2026-12-23 08:00:59.015] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:59.015] [3. SERVER - RemoteServiceImpl #4] Thuc thi reverseAndStats("Lap trinh mang Java RMI") | Exec=1.282 ms | Result=Dao nguoc: "IMR avaJ gnam hnirt paL" | So ky tu: 23 | So tu: 5 -> Tra ket qua ve Stub
+[2026-12-23 08:00:59.019] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:59.019] [3. SERVER - RemoteServiceImpl #5] Thuc thi calculate(10.0000, 0.0000, "/") | Exec=0.163 ms | Result=THROW IllegalArgumentException (Chia cho 0) -> Tra ket qua ve Stub
+[2026-12-23 08:00:59.047] [2. SKELETON / RMI RUNTIME] Tiep nhan yeu cau JRMP tu Client=127.0.0.1 (Thread=RMI TCP Connection(2)-127.0.0.1) -> Giai goi tham so & dieu phoi toi Server
+[2026-12-23 08:00:59.047] [3. SERVER - RemoteServiceImpl #6] Thuc thi getServerInfo() | Exec=0.613 ms | Result=Host=Thiendeptrai/10.12.70.3 | Java=25 | OS=Windows 11 | Uptime=1s | Tong luot goi RMI=6 -> Tra ket qua ve Stub
