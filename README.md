@@ -30,8 +30,8 @@ LTM/
 
 | Module | Thư mục | File chạy chính | Tài liệu chi tiết |
 |---|---|---|---|
-| Module 01 — Byte & Character Stream | `01_ByteCharacterStream/` | `stream.ByteStreamDemo`, `stream.CharacterStreamDemo` | [01_ByteCharacterStream/README.md](01_ByteCharacterStream/README.md) |
-| Module 02 — Buffered Stream | `02_BufferedStream/` | `buffered.BufferedByteDemo`, `buffered.BufferedCharacterDemo` | [02_BufferedStream/README.md](02_BufferedStream/README.md) |
+| Module 01 — Byte & Character Stream | `01_ByteCharacterStream/` | `stream.Main` *(phụ: `ByteStreamDemo`, `CharacterStreamDemo`)* | [01_ByteCharacterStream/README.md](01_ByteCharacterStream/README.md) |
+| Module 02 — Buffered Stream | `02_BufferedStream/` | `buffered.Main`, `buffered.UnbufferedCopy`, `buffered.BufferedCopy`, `buffered.ChartGenerator` | [02_BufferedStream/README.md](02_BufferedStream/README.md) |
 | Module 03 — Multithreaded TCP Server | `03_MultithreadedServer/` | `server.TCPServer`, `client.TCPClient`, `demo.ConcurrentClientDemo` | [03_MultithreadedServer/README.md](03_MultithreadedServer/README.md) |
 | Module 04 — Client/Server & TCP Socket | `04_ClientServerSocket/` | `server.TCPServer`, `client.TCPClient` | [04_ClientServerSocket/README.md](04_ClientServerSocket/README.md) |
 | Module 05 — UDP & Datagram | `05_UDPDatagram/` | `server.UDPServer`, `client.UDPClient` | [05_UDPDatagram/README.md](05_UDPDatagram/README.md) |

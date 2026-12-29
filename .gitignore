@@ -2,6 +2,7 @@
 **/build/
 **/dist/
 **/nbproject/private/
+**/data/
 
 # Java compiled files & archives
 *.class
