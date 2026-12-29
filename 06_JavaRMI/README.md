@@ -121,16 +121,14 @@ Cấu trúc mã nguồn dự án NetBeans (`06_JavaRMI`):
 ```
 
 Các phương thức từ xa trong `remote.RemoteService`:
-1. `sayHello(String clientName)`: Chào hỏi và xác nhận kết nối RMI.
-2. `calculate(double a, double b, String operator)`: Tính toán `+`, `-`, `*`, `/` từ xa; kiểm chứng truyền ngoại lệ `IllegalArgumentException` khi chia cho 0.
-3. `reverseAndStats(String input)`: Đảo ngược chuỗi và thống kê số ký tự, số từ trên Server.
-4. `getServerInfo()`: Trả về thông tin máy chủ, phiên bản Java, thời gian hoạt động và bộ đếm tổng số lượt gọi RMI.
+1. `sayHello(String name)`: Chào hỏi từ xa, xác nhận gọi dịch vụ thành công.
+2. `add(int a, int b)`: Tính tổng hai số nguyên trên Server (tương tự ví dụ Bài 10).
 
 ## 5. Cài đặt chương trình
 
-- Tách biệt rõ ràng 3 package: `remote` (interface dùng chung), `server` (cài đặt và đăng ký dịch vụ), `client` (tra cứu và gọi từ xa).
-- `RMIServer` tự động phát hiện tiến trình `rmiregistry` độc lập đang chạy trên cổng `1099`; đồng thời hỗ trợ chế độ tự khởi tạo Registry nhúng khi chạy nhanh trực tiếp bằng `Shift + F6` trên NetBeans (có cờ `--external-only` để bắt buộc dùng `rmiregistry` độc lập khi demo).
-- `RMIClient` in chi tiết lớp thực thi của **Stub** (`Proxy.isProxyClass == true` và `LiveRef`) để chứng minh trực quan vai trò của Stub trong báo cáo.
+- Tách biệt rõ ràng 3 package: `remote` (`RemoteService`), `server` (`RemoteServiceImpl`, `RMIServer`), `client` (`RMIClient`).
+- `RMIServer` tự kết nối tới tiến trình `rmiregistry 1099` độc lập, hoặc tự tạo Registry nhúng (`LocateRegistry.createRegistry(1099)`) khi chạy trực tiếp trên NetBeans, sau đó đăng ký dịch vụ với tên `"MyService"`.
+- `RMIClient` tra cứu `"MyService"`, in tên lớp Dynamic Stub (`jdk.proxy1.$Proxy0`) và hiển thị rõ thứ tự xử lý **`[1. Stub] → [2. Skeleton / RMI Runtime] → [3. Server]`**.
 
 ## 6. Hướng dẫn thực thi và demo
 
@@ -145,76 +143,55 @@ cd build\classes
 rmiregistry 1099
 
 # Cửa sổ 2 (tại thư mục 06_JavaRMI): Khởi động RMI Server
-java -cp build\classes server.RMIServer --port 1099 --external-only
+java -cp build\classes server.RMIServer
 
-# Cửa sổ 3 (tại thư mục 06_JavaRMI): Chạy RMI Client (chế độ tự động hoặc tương tác)
-java -cp build\classes client.RMIClient --host 127.0.0.1 --port 1099 --auto
+# Cửa sổ 3 (tại thư mục 06_JavaRMI): Chạy RMI Client
+java -cp build\classes client.RMIClient
 ```
 
 ### Cách 2: Chạy nhanh trên Apache NetBeans IDE
 1. Mở project `06_JavaRMI` trong NetBeans (**File → Open Project...**).
 2. Chuột phải vào `src/server/RMIServer.java` → chọn **Run File** (`Shift + F6`).
-   *(Nếu chưa mở `rmiregistry` ngoài, `RMIServer` sẽ tự khởi tạo Registry nhúng tại cổng 1099).*
-3. Chuột phải vào `src/client/RMIClient.java` → chọn **Run File** (`Shift + F6`), chọn chức năng `1..4` trên menu console để gọi phương thức từ xa.
-
-### Kịch bản chạy giữa hai máy tính qua mạng LAN
-- **Máy Server**: Chạy `rmiregistry 1099`, sau đó chạy `RMIServer` với IP LAN của máy Server:
-  ```powershell
-  java -Djava.rmi.server.hostname=192.168.1.10 -cp build\classes server.RMIServer --host 192.168.1.10 --port 1099
-  ```
-- **Máy Client**: Chạy `RMIClient` truyền IP của Máy Server:
-  ```powershell
-  java -cp build\classes client.RMIClient --host 192.168.1.10 --port 1099
-  ```
+3. Chuột phải vào `src/client/RMIClient.java` → chọn **Run File** (`Shift + F6`), nhập 2 số nguyên `a`, `b` và xem kết quả gọi từ xa.
 
 ## 7. Kết quả thực nghiệm và nhận xét
 
 ### 7.1. Kết quả kiểm thử tự động (`results/test_results.txt`)
-Toàn bộ **6/6 kịch bản kiểm thử** đều đạt (`PASS`):
-
-| Mã TC | Kịch bản kiểm thử | Kết quả |
-|---|---|---|
-| TC01 | `registry.lookup()` trả về Dynamic Stub Proxy (`Proxy.isProxyClass == true`) | PASS (`jdk.proxy1.$Proxy0`) |
-| TC02 | Gọi từ xa `sayHello("NhomLTM")` | PASS (Nhận phản hồi + đếm `Luot goi #1`) |
-| TC03 | Gọi từ xa `calculate()` với 4 phép toán `+`, `-`, `*`, `/` | PASS (`20.0`, `11.0`, `42.0`, `5.0`) |
-| TC04 | Truyền ngoại lệ `IllegalArgumentException` khi chia cho 0 qua RMI | PASS (Bắt đúng ngoại lệ phía Client) |
-| TC05 | Gọi từ xa `reverseAndStats("Java RMI")` | PASS (`"IMR avaJ"`, 8 ký tự, 2 từ) |
-| TC06 | Gọi từ xa `getServerInfo()` và kiểm tra bộ đếm trạng thái Server | PASS (`Tong luot goi RMI=8`) |
+Toàn bộ **3/3 kịch bản kiểm thử** đều đạt (`PASS`):
+- `TC01`: `registry.lookup("MyService")` trả về Dynamic Stub `jdk.proxy1.$Proxy0` (`PASS`).
+- `TC02`: Gọi từ xa `sayHello("NhomLTM")` thành công (`PASS`).
+- `TC03`: Gọi từ xa `add(15, 25)` trả về `40` (`PASS`).
 
 ### 7.2. Minh chứng khởi động `rmiregistry` (`results/registry.log`)
 ```text
 Thu muc chay (classpath): build\classes
 Cong TCP: 1099
 PID cua rmiregistry.exe: 15512
-Trang thai kiem tra bang netstat -ano -p tcp | findstr :1099:
 --------------------------------------------------
   Proto  Local Address          Foreign Address        State           PID
   TCP    0.0.0.0:1099           0.0.0.0:0              LISTENING       15512
 ```
 
 ### 7.3. Minh chứng thứ tự `Stub → Skeleton (RMI Runtime) → Server` (`results/client.log` & `results/server.log`)
-Khi `RMIClient` tra cứu dịch vụ `"LTMRemoteService"` trên Registry:
-- **Stub nhận được phía Client**:
-  - `Runtime Class`: `jdk.proxy1.$Proxy0` (`Is Dynamic Proxy: true`)
-  - `Stub Detail`: `Proxy[RemoteService, RemoteObjectInvocationHandler[UnicastRef [liveRef: [endpoint:[127.0.0.1:59220](remote), objID:...]]]]`
-- **Thứ tự thực thi ghi nhận trên log thực tế**:
-  1. **`[1. STUB]` (Client)**: Đóng gói (marshalling) lời gọi phương thức và tham số, gửi qua TCP/JRMP tới endpoint của Server.
-  2. **`[2. SKELETON / RMI RUNTIME]` (Server JVM)**: Luồng `RMI TCP Connection(2)-127.0.0.1` của RMI Runtime (`UnicastServerRef` — thay thế vai trò Skeleton tĩnh từ Java 2+) tiếp nhận yêu cầu, giải gói (unmarshalling) tham số và điều phối vào đối tượng thực thi.
-  3. **`[3. SERVER - RemoteServiceImpl]` (Server)**: Thực thi nghiệp vụ, ghi log thời gian xử lý và trả kết quả (hoặc ngoại lệ) ngược lại qua RMI Runtime → Stub → Client.
+```text
+# Phía Client:
+[REGISTRY] Lookup thanh cong dich vu "MyService"
+[1. STUB ] Doi tuong nhan duoc la Dynamic Stub: jdk.proxy1.$Proxy0
+Thu tu xu ly RMI: [1. Stub] -> [2. Skeleton / RMI Runtime] -> [3. Server]
+[1. STUB ] Dang dong goi & gui loi goi: sayHello("NhomLTM")...
+[KET QUA ] Xin chao NhomLTM! Phan hoi tu Java RMI Server.
+[1. STUB ] Dang dong goi & gui loi goi: add(15, 25)...
+[KET QUA ] 15 + 25 = 40
 
-| Lượt gọi | Phương thức từ xa | Thời gian tại Server (ms) | Tổng RTT phía Client (ms) | Kết quả |
-|---:|---|---:|---:|---|
-| 1 | `sayHello("NhomLTM_DeLe")` | 39.632 | 53.000 | Thành công (`Luot goi #1`) |
-| 2 | `calculate(25.5, 14.5, "+")` | 0.225 | 25.409 | `40.00` |
-| 3 | `calculate(12.0, 8.0, "*")` | 0.178 | 1.971 | `96.00` |
-| 4 | `reverseAndStats("Lap trinh mang Java RMI")` | 1.282 | 3.985 | `"IMR avaJ gnam hnirt paL"` (23 ký tự, 5 từ) |
-| 5 | `calculate(10.0, 0.0, "/")` | 0.163 | 24.881 | Truyền `IllegalArgumentException` về Client |
-| 6 | `getServerInfo()` | 0.613 | 3.554 | `Tong luot goi RMI=6` |
+# Phía Server:
+[REGISTRY] Da ket noi toi rmiregistry doc lap tai cong 1099
+[READY ] RMI Server da dang ky "MyService" thanh cong!
+[2. SKELETON / RMI Runtime] Nhan yeu cau sayHello() -> giai goi tham so & chuyen den Server
+[3. SERVER - RemoteServiceImpl] Thuc thi sayHello("NhomLTM") -> Tra ve Stub
+[2. SKELETON / RMI Runtime] Nhan yeu cau add() -> giai goi tham so & chuyen den Server
+[3. SERVER - RemoteServiceImpl] Thuc thi add(15, 25) = 40 -> Tra ve Stub
+```
 
 ### 7.4. Nhận xét
-1. **Minh bạch vị trí (Location Transparency)**: Phía `RMIClient` chỉ cần làm việc với interface `remote.RemoteService` nhận từ `registry.lookup()`, hoàn toàn không phải lập trình Socket TCP hay xử lý đóng gói byte thủ công.
-2. **Xác thực kiến trúc Stub – Skeleton – Registry**:
-   - **Registry** đóng vai trò môi giới tên dịch vụ trên cổng TCP `1099`, nhưng sau khi `lookup()` hoàn tất, lưu lượng gọi hàm chạy trực tiếp giữa **Stub** (Client) và cổng JRMP của **Server** (`127.0.0.1:59220`).
-   - **Stub** là `Dynamic Proxy` sinh tự động, chứa `LiveRef` trỏ về đúng `endpoint` và `objID` của đối tượng trên Server.
-   - **Skeleton** trong kiến trúc Java RMI cổ điển được đảm nhiệm hoàn toàn bởi **RMI Runtime (`UnicastServerRef`)** trong Java 17+, giữ nguyên luồng xử lý logic `Stub → Skeleton (RMI Runtime) → Server` mà không cần sinh file `*_Skel.class`.
-3. **Truyền ngoại lệ qua mạng**: Khi `calculate(10.0, 0.0, "/")` ném `IllegalArgumentException` tại Server, RMI tự động tuần tự hóa ngoại lệ và ném lại đúng kiểu ngoại lệ đó tại Client.
+1. **Minh bạch vị trí**: Client gọi `stub.sayHello(...)` và `stub.add(a, b)` như gọi hàm cục bộ mà không cần lập trình Socket TCP thủ công.
+2. **Đúng kiến trúc Stub – Skeleton – Registry**: Registry môi giới tên `"MyService"` trên cổng `1099`; Client nhận Dynamic Stub (`jdk.proxy1.$Proxy0`); phía Server, RMI Runtime (`UnicastServerRef`) đảm nhiệm vai trò Skeleton hiện đại để giải gói và điều phối vào `RemoteServiceImpl`.
