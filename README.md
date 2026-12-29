@@ -32,6 +32,8 @@ LTM/
 |---|---|---|---|
 | Module 01 — Byte & Character Stream | `01_ByteCharacterStream/` | `stream.ByteStreamDemo`, `stream.CharacterStreamDemo` | [01_ByteCharacterStream/README.md](01_ByteCharacterStream/README.md) |
 | Module 02 — Buffered Stream | `02_BufferedStream/` | `buffered.BufferedByteDemo`, `buffered.BufferedCharacterDemo` | [02_BufferedStream/README.md](02_BufferedStream/README.md) |
+| Module 03 — Multithreaded TCP Server | `03_MultithreadedServer/` | `server.TCPServer`, `client.TCPClient`, `demo.ConcurrentClientDemo` | [03_MultithreadedServer/README.md](03_MultithreadedServer/README.md) |
+| Module 04 — Client/Server & TCP Socket | `04_ClientServerSocket/` | `server.TCPServer`, `client.TCPClient` | [04_ClientServerSocket/README.md](04_ClientServerSocket/README.md) |
 | Module 05 — UDP & Datagram | `05_UDPDatagram/` | `server.UDPServer`, `client.UDPClient` | [05_UDPDatagram/README.md](05_UDPDatagram/README.md) |
 | Module 06 — Java RMI | `06_JavaRMI/` | `rmiregistry`, `server.RMIServer`, `client.RMIClient` | [06_JavaRMI/README.md](06_JavaRMI/README.md) |
 
@@ -39,5 +41,5 @@ LTM/
 
 1. Mở **Apache NetBeans IDE**.
 2. Chọn **File → Open Project...** (`Ctrl + Shift + O`).
-3. Điều hướng tới thư mục `LTM/`, chọn các project cần mở (ví dụ `01_ByteCharacterStream`, `02_BufferedStream`, `05_UDPDatagram`, `06_JavaRMI`) rồi nhấn **Open Project**.
-4. Nhấn chuột phải vào từng file main (`ByteStreamDemo.java`, `CharacterStreamDemo.java`, `BufferedByteDemo.java`, `BufferedCharacterDemo.java`, `UDPServer.java`, `UDPClient.java`, `RMIServer.java`, `RMIClient.java`) chọn **Run File** (`Shift + F6`) theo hướng dẫn trong `README.md` của từng module.
+3. Điều hướng tới thư mục `LTM/`, chọn cả 6 project (`01_ByteCharacterStream`, `02_BufferedStream`, `03_MultithreadedServer`, `04_ClientServerSocket`, `05_UDPDatagram`, `06_JavaRMI`) rồi nhấn **Open Project**.
+4. Nhấn chuột phải vào từng file main (`ByteStreamDemo.java`, `CharacterStreamDemo.java`, `BufferedByteDemo.java`, `BufferedCharacterDemo.java`, `TCPServer.java`, `TCPClient.java`, `ConcurrentClientDemo.java`, `UDPServer.java`, `UDPClient.java`, `RMIServer.java`, `RMIClient.java`) chọn **Run File** (`Shift + F6`) theo hướng dẫn trong `README.md` của từng module.
